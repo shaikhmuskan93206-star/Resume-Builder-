@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ResumeForge – Online CV Builder</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="templates.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="brand-icon">⚡</span>
+      <span class="brand-name">ResumeForge</span>
+    </div>
+    <div class="nav-actions">
+      <button class="btn-outline" onclick="downloadPDF()"><i class="fa fa-download"></i> Download PDF</button>
+      <button class="btn-primary" onclick="printResume()"><i class="fa fa-print"></i> Print</button>
+    </div>
+  </nav>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Build Your <span class="highlight">Dream Resume</span> in Minutes</h1>
+      <p>Choose from 8 stunning templates, fill in your details, and download instantly.</p>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span>8</span><label>Templates</label></div>
+      <div class="stat"><span>100%</span><label>Free</label></div>
+      <div class="stat"><span>∞</span><label>Downloads</label></div>
+    </div>
+  </section>
+
+  <!-- ========== MAIN LAYOUT ========== -->
+  <div class="app-layout">
+
+    <!-- ===== LEFT PANEL: FORM ===== -->
+    <div class="form-panel">
+
+      <!-- TEMPLATE SELECTOR -->
+      <div class="section-card">
+        <h2 class="section-title"><i class="fa fa-palette"></i> Choose Template</h2>
+        <div class="template-grid">
+          <div class="tmpl-thumb active" data-template="1" onclick="switchTemplate(1)">
+            <div class="tmpl-preview t1-prev"></div>
+            <span>Classic Pro</span>
+          </div>
+          <div class="tmpl-thumb" data-template="2" onclick="switchTemplate(2)">
+            <div class="tmpl-preview t2-prev"></div>
+            <span>Modern Dark</span>
+          </div>
+          <div class="tmpl-thumb" data-template="3" onclick="switchTemplate(3)">
+            <div class="tmpl-preview t3-prev"></div>
+            <span>Creative Side</span>
+          </div>
+          <div class="tmpl-thumb" data-template="4" onclick="switchTemplate(4)">
+            <div class="tmpl-preview t4-prev"></div>
+            <span>Minimal Ink</span>
+          </div>
+          <div class="tmpl-thumb" data-template="5" onclick="switchTemplate(5)">
+            <div class="tmpl-preview t5-prev"></div>
+            <span>Corporate Blue</span>
+          </div>
+          <div class="tmpl-thumb" data-template="6" onclick="switchTemplate(6)">
+            <div class="tmpl-preview t6-prev"></div>
+            <span>Elegant Gold</span>
+          </div>
+          <div class="tmpl-thumb" data-template="7" onclick="switchTemplate(7)">
+            <div class="tmpl-preview t7-prev"></div>
+            <span>Tech Neon</span>
+          </div>
+          <div class="tmpl-thumb" data-template="8" onclick="switchTemplate(8)">
+            <div class="tmpl-preview t8-prev"></div>
+            <span>Pastel Soft</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- PERSONAL INFO -->
+      <div class="section-card">
+        <h2 class="section-title"><i class="fa fa-user"></i> Personal Information</h2>
+
+        <div class="photo-upload-area" onclick="document.getElementById('photoInput').click()">
+          <img id="photoPreview" src="" alt="" style="display:none;"/>
+          <div id="photoPlaceholder">
+            <i class="fa fa-camera"></i>
+            <p>Click to upload your photo</p>
+            <small>JPG, PNG – Max 5MB</small>
+          </div>
+        </div>
+        <input type="file" id="photoInput" accept="image/*" style="display:none;" onchange="handlePhoto(event)"/>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Full Name *</label>
+            <input type="text" id="fullName" placeholder="e.g. Muskan Sharma" oninput="updatePreview()"/>
+          </div>
+          <div class="form-group">
+            <label>Job Title / Role *</label>
+            <input type="text" id="jobTitle" placeholder="e.g. Software Engineer" oninput="updatePreview()"/>
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="email" placeholder="you@example.com" oninput="updatePreview()"/>
+          </div>
+          <div class="form-group">
+            <label>Phone</label>
+            <input type="tel" id="phone" placeholder="+91 98765 43210" oninput="updatePreview()"/>
+          </div>
+          <div class="form-group">
+            <label>Location</label>
+            <input type="text" id="location" placeholder="Pune, Maharashtra" oninput="updatePreview()"/>
+          </div>
+          <div class="form-group">
+            <label>LinkedIn URL</label>
+            <input type="url" id="linkedin" placeholder="linkedin.com/in/yourname" oninput="updatePreview()"/>
+          </div>
+          <div class="form-group">
+            <label>GitHub / Portfolio</label>
+            <input type="url" id="github" placeholder="github.com/yourname" oninput="updatePreview()"/>
+          </div>
+          <div class="form-group">
+            <label>Website</label>
+            <input type="url" id="website" placeholder="yourportfolio.com" oninput="updatePreview()"/>
+          </div>
+        </div>
+        <div class="form-group full-width">
+          <label>Professional Summary</label>
+          <textarea id="summary" rows="4" placeholder="Write a brief professional summary about yourself..." oninput="updatePreview()"></textarea>
+        </div>
+      </div>
+
+      <!-- EDUCATION -->
+      <div class="section-card">
+        <h2 class="section-title"><i class="fa fa-graduation-cap"></i> Education</h2>
+        <div id="educationList"></div>
+        <button class="add-btn" onclick="addEducation()"><i class="fa fa-plus"></i> Add Education</button>
+      </div>
+
+      <!-- EXPERIENCE -->
+      <div class="section-card">
+        <h2 class="section-title"><i class="fa fa-briefcase"></i> Work Experience</h2>
+        <div id="experienceList"></div>
+        <button class="add-btn" onclick="addExperience()"><i class="fa fa-plus"></i> Add Experience</button>
+      </div>
+
+      <!-- PROJECTS -->
+      <div class="section-card">
+        <h2 class="section-title"><i class="fa fa-code"></i> Projects</h2>
+        <div id="projectList"></div>
+        <button class="add-btn" onclick="addProject()"><i class="fa fa-plus"></i> Add Project</button>
+      </div>
+
+      <!-- SKILLS -->
+      <div class="section-card">
+        <h2 class="section-title"><i class="fa fa-star"></i> Skills</h2>
+        <div class="form-group">
+          <label>Technical Skills</label>
+          <input type="text" id="techSkills" placeholder="Python, Java, React, SQL (comma separated)" oninput="updatePreview()"/>
+        </div>
+        <div class="form-group">
+          <label>Soft Skills</label>
+          <input type="text" id="softSkills" placeholder="Leadership, Communication, Teamwork" oninput="updatePreview()"/>
+        </div>
+        <div class="form-group">
+          <label>Languages</label>
+          <input type="text" id="languages" placeholder="English, Hindi, Marathi" oninput="updatePreview()"/>
+        </div>
+      </div>
+
+      <!-- CERTIFICATIONS -->
+      <div class="section-card">
+        <h2 class="section-title"><i class="fa fa-certificate"></i> Certifications & Awards</h2>
+        <div id="certList"></div>
+        <button class="add-btn" onclick="addCert()"><i class="fa fa-plus"></i> Add Certification</button>
+      </div>
+
+      <!-- HOBBIES -->
+      <div class="section-card">
+        <h2 class="section-title"><i class="fa fa-heart"></i> Hobbies & Interests</h2>
+        <div class="form-group">
+          <input type="text" id="hobbies" placeholder="Photography, Traveling, Open Source" oninput="updatePreview()"/>
+        </div>
+      </div>
+
+    </div><!-- /form-panel -->
+
+    <!-- ===== RIGHT PANEL: PREVIEW ===== -->
+    <div class="preview-panel">
+      <div class="preview-header">
+        <h3><i class="fa fa-eye"></i> Live Preview</h3>
+        <div class="zoom-controls">
+          <button onclick="changeZoom(-0.1)">−</button>
+          <span id="zoomLabel">100%</span>
+          <button onclick="changeZoom(0.1)">+</button>
+        </div>
+      </div>
+      <div class="preview-wrapper" id="previewWrapper">
+        <div class="resume-output template-1" id="resumeOutput">
+          <!-- RESUME CONTENT RENDERS HERE -->
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /app-layout -->
+
+  <footer class="site-footer">
+    <p>Made with ❤️ for students | ResumeForge © 2026</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
